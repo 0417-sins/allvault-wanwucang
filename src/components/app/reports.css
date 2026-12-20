@@ -1,0 +1,216 @@
+.rp-page {
+  container: rp / inline-size;
+  --rp-green: #527541;
+  --rp-dim: #70746a;
+  --rp-line: #e8e9e2;
+  --rp-paper: #f6f7f3;
+  --rp-gap: 20px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: #242521;
+}
+.rp-page em { font-style: normal }
+.rp-page h2 { font-size: 17px; font-weight: 650 }
+.rp-page strong, .rp-page b { font-weight: 600 }
+.rp-row, .rp-link, .rp-action, .rp-more, .rp-shortcuts button, .rp-switch-pair {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rp-row { justify-content: space-between; flex-wrap: wrap }
+.rp-head { margin-bottom: 22px }
+.rp-note { color: var(--rp-dim); font-size: 13px; line-height: 1.6 }
+.rp-green, .rp-number, .rp-link, .rp-more { color: var(--rp-green) }
+.rp-warning { color: #a35a21 }
+.rp-danger { color: #b7402d }
+.rp-center { text-align: center }
+.rp-number { margin-left: 3px; font-weight: 500; font-size: 16px }
+.rp-box { padding: 22px 24px; min-width: 0 }
+.rp-stack, .rp-insights, .rp-settings {
+  display: grid;
+  gap: var(--rp-gap);
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+.rp-link, .rp-more { min-height: 40px; font-size: 13px; font-weight: 550 }
+.rp-more {
+  width: 100%;
+  justify-content: center;
+  padding: 8px;
+  margin-bottom: -8px;
+  border-top: 1px solid var(--rp-line);
+}
+.rp-more[aria-expanded="true"] svg { transform: rotate(180deg) }
+.rp-action, .rp-shortcuts button {
+  min-height: 40px;
+  justify-content: center;
+  background: white;
+  border: 1px solid #dee2d7;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 12px;
+  white-space: nowrap;
+  transition: background .16s ease, border-color .16s ease;
+}
+.rp-action-red { background: #fff5f0; color: #b33b2a; border-color: #f5d9d0 }
+.rp-page button:disabled { opacity: .55; cursor: default }
+
+/* 到期日与提醒 */
+.rp-week, .rp-shortcuts, .rp-pair { display: grid; gap: 10px }
+.rp-filter { position: relative; color: var(--rp-green); font-size: 13px; font-weight: 550 }
+.rp-filter select { cursor: pointer; appearance: none; padding: 0 21px 0 8px; height: 40px; background: transparent }
+.rp-filter svg { position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none }
+.rp-week { margin: 15px 0 6px; grid-template-columns: repeat(7, 1fr); gap: 5px }
+.rp-week button {
+  color: var(--rp-dim);
+  text-align: center;
+  border-radius: 14px;
+  font-size: 13px;
+  padding: 10px 0 7px;
+}
+.rp-week strong { color: #242521; display: block; font-size: 18px; margin: 2px 0 4px }
+.rp-week i { display: block; width: 5px; height: 5px; margin: auto; border-radius: 100% }
+.rp-dot { background: #db8b51 }
+.rp-week button[aria-current] { background: #eef4e7 }
+.rp-week button[aria-current], .rp-week button[aria-current] strong { color: #456339 }
+.rp-week button[aria-pressed="true"] { background: var(--rp-green) }
+.rp-week button[aria-pressed="true"], .rp-week button[aria-pressed="true"] strong { color: white }
+.rp-week [aria-pressed="true"] .rp-dot { background: #fff }
+.rp-empty { display: grid; justify-items: center; padding: 16px 0; font-size: 19px }
+.rp-alert, .rp-cost, .rp-inspect {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  min-width: 0;
+  width: 100%;
+}
+.rp-inspect { padding: 17px 0 }
+.rp-alert + .rp-alert, .rp-cost + .rp-cost { border-top: 1px solid var(--rp-line) }
+.rp-symbol { width: 40px; flex: none; display: grid; place-items: center; color: var(--rp-green) }
+.rp-info { flex: 1; min-width: 0 }
+.rp-info strong, .rp-info > span { white-space: nowrap; overflow: hidden; display: block; text-overflow: ellipsis }
+.rp-inspect strong { font-size: 15px }
+.rp-info > span { margin-top: 4px }
+.rp-shortcuts { grid-template-columns: repeat(3, 1fr) }
+.rp-shortcuts button { min-height: 46px; border-color: var(--rp-line); border-radius: 14px }
+.rp-shortcuts svg { color: var(--rp-dim) }
+
+/* 按实际分类统计金额或件数 */
+.rp-segment { display: flex; border-radius: 12px; background: #f3f4ef; padding: 3px }
+.rp-segment button { border-radius: 9px; font-size: 13px; color: var(--rp-dim); min-width: 52px; min-height: 32px }
+.rp-segment [aria-pressed="true"] { color: #426336; background: white; box-shadow: 0 1px 4px #25371a17; font-weight: 600 }
+.rp-ring { margin: 18px auto 16px; position: relative; width: 174px; max-width: 100% }
+.rp-ring > div { position: absolute; inset: 14%; text-align: center; display: flex; flex-direction: column; justify-content: center }
+.rp-ring strong { font-size: 21px; line-height: 1.4; overflow-wrap: anywhere; letter-spacing: -.04em }
+.rp-share {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 10px auto minmax(0, 1fr) 48px;
+  gap: 10px;
+  font-size: 13px;
+  min-height: 31px;
+}
+.rp-share > i { width: 9px; height: 9px; border-radius: 50% }
+.rp-share > b, .rp-share > .rp-note { text-align: right; overflow-wrap: anywhere }
+.rp-cost { gap: 11px; padding: 13px 0 }
+.rp-cost > b { max-width: 35%; overflow-wrap: anywhere; text-align: right }
+.rp-cost .rp-note { font-size: 12px }
+
+/* 本地档案 */
+.rp-account, .rp-bio, .rp-totals { display: flex; align-items: center }
+.rp-account { padding: 18px 24px; margin-bottom: var(--rp-gap); gap: 20px; justify-content: space-between }
+.rp-bio { gap: 20px }
+.rp-bio h2 { font-size: 25px; margin-bottom: 4px; line-height: 1.2 }
+.rp-totals { width: 54%; max-width: 580px }
+.rp-totals button { flex: 1; color: var(--rp-dim); font-size: 13px; overflow-wrap: anywhere; position: relative }
+.rp-totals button + button::before { content: ''; position: absolute; top: 12%; bottom: 12%; left: 0; width: 1px; background: var(--rp-line) }
+.rp-totals strong { display: block; font-size: 25px; color: #242521; line-height: 1.35; margin-bottom: 3px }
+.rp-settings .rp-box > .rp-note { margin-top: 9px }
+.rp-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 16px 0 10px }
+.rp-pair .rp-action { min-height: 44px }
+.rp-plans button { text-align: left; padding: 15px; border: 1px solid #e3e5de; border-radius: 14px; align-self: stretch }
+.rp-plans button[aria-pressed="true"] { border-color: #829d71; background-color: #f3f8ee; color: #436936 }
+.rp-plans strong { display: flex; align-items: center; justify-content: space-between; font-size: 15px }
+.rp-plans span { display: block; font-size: 13px; margin-top: 6px; line-height: 1.6; color: #666b61 }
+.rp-setting, .rp-offline {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 0;
+}
+.rp-offline { padding-bottom: 7px }
+.rp-offline strong, .rp-setting strong { font-size: 15px }
+.rp-setting + .rp-setting { border-top: 1px solid var(--rp-line); padding-bottom: 3px }
+.rp-setting > svg { color: #54594e }
+.rp-setting p, .rp-offline p { margin-top: 4px }
+.rp-switch-pair { gap: 15px }
+.rp-switch { width: 44px; height: 44px; display: grid; place-items: center }
+.rp-switch > span { width: 42px; height: 24px; border-radius: 20px; background: #c5c8c1; padding: 3px }
+.rp-switch > span::before { content: ''; display: block; width: 18px; height: 18px; border-radius: 50%; background: white; box-shadow: 0 1px 3px #1f2f1630; transition: transform .17s ease }
+.rp-switch[aria-checked="true"] span { background: var(--rp-green) }
+.rp-switch[aria-checked="true"] span::before { transform: translateX(18px) }
+.rp-queue, .rp-explain, .rp-confirm { border-radius: 12px; padding: 14px; background: var(--rp-paper); margin-top: 10px }
+.rp-queue { padding: 7px 12px 0; font-size: 13px }
+.rp-queue ul { max-height: 150px; overflow-y: auto }
+.rp-queue li { padding: 6px 0; overflow-wrap: anywhere }
+.rp-queue time { color: var(--rp-dim); font-size: 12px }
+.rp-confirm { overflow-wrap: anywhere; scroll-margin-block: 16px }
+.rp-confirm p { font-size: 13px; margin-top: 4px; line-height: 1.7 }
+.rp-confirm .rp-pair { margin-bottom: 0 }
+.rp-link[aria-expanded="true"] svg:last-child { transform: rotate(90deg) }
+
+@media (hover: hover) {
+  .rp-action:hover, .rp-shortcuts button:hover, .rp-plans button:hover { border-color: #99ad8e; background: #f5f8f2 }
+  .rp-action-red:hover { border-color: #e3ab9d; background: #ffebe2 }
+  .rp-inspect:hover strong, .rp-cost:hover strong, .rp-totals button:hover strong { color: var(--rp-green) }
+  .rp-more:hover, .rp-link:hover { text-decoration: underline; text-underline-offset: 3px }
+  .rp-week button[aria-pressed="false"]:hover { background-color: #f2f5ed }
+}
+@container rp (min-width: 700px) {
+  .rp-insights { grid-template-columns: minmax(0, 1.35fr) minmax(330px, 1fr) }
+  .rp-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch }
+  .rp-settings > .rp-stack { display: contents }
+  .rp-settings > .rp-stack > :first-child { grid-row: 1 }
+  .rp-settings > .rp-stack > :last-child { grid-row: 2 }
+  .rp-offline { padding-block: 26px 16px }
+}
+@container rp (max-width: 699px) {
+  .rp-head { margin-bottom: 16px }
+  .rp-stack, .rp-insights, .rp-settings { gap: 16px }
+  .rp-account { padding: 14px 15px 20px; margin-bottom: 16px; flex-direction: column; gap: 12px }
+  .rp-bio { gap: 15px }
+  .rp-bio img { width: 84px; height: 84px }
+  .rp-totals { width: 100% }
+  .rp-totals strong { font-size: 22px }
+}
+@container rp (max-width: 500px) {
+  .rp-box { padding: 15px 16px }
+  .rp-week { margin: 9px 0 4px; gap: 2px }
+  .rp-week button { padding: 7px 0; font-size: 12px; border-radius: 12px }
+  .rp-week strong { font-size: 16px }
+  .rp-action { padding: 0 10px }
+  .rp-inspect { padding: 14px 0 }
+  .rp-inspect, .rp-cost, .rp-alert, .rp-setting, .rp-offline { gap: 10px }
+  .rp-info strong { font-size: 14px }
+  .rp-note { font-size: 12px }
+  .rp-symbol { width: 34px }
+  .rp-shortcuts, .rp-pair { gap: 8px }
+  .rp-shortcuts button { padding: 0 6px }
+  .rp-plans button { padding: 12px }
+  .rp-plans span { font-size: 12px }
+  .rp-switch-pair { gap: 9px }
+}
+@container rp (max-width: 325px) {
+  .rp-box { padding: 14px 12px }
+  .rp-share, .rp-inspect, .rp-alert, .rp-cost { gap: 7px }
+  .rp-alert .rp-action { padding: 0 8px }
+  .rp-shortcuts button { gap: 1px }
+  .rp-setting { grid-template-columns: 1fr auto }
+  .rp-setting > svg { display: none }
+  .rp-offline img { width: 35px }
+  .rp-page .rp-link { font-size: 12px; gap: 4px }
+  .rp-totals button { font-size: 12px }
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+tsconfig.tsbuildinfo
+.vercel/
+portable/
+/*.zip
+万物藏_完整方案与全套开发指令包.md
+.DS_Store
+Thumbs.db

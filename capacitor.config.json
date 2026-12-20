@@ -1,0 +1,9 @@
+{
+  "appId": "com.allvault.wanwucang",
+  "appName": "万物藏",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

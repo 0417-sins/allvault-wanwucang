@@ -1,0 +1,24 @@
+{
+  "name": "万物藏 AllVault — 个人全生命周期资产中枢",
+  "short_name": "万物藏",
+  "description": "所拥皆有序，万物不蒙尘。实物空间定位、食药临期防呆拦截、会员卡券预警、跨平台收藏唤醒与本地隐私记录。",
+  "start_url": "/?mode=mobile",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f9f5",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/icons/brand/app-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

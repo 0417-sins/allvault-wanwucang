@@ -1,0 +1,42 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/downloads/allvault-desktop-windows.zip",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"AllVault-Desktop-Windows.zip\"; filename*=UTF-8''%E4%B8%87%E7%89%A9%E8%97%8F-%E7%94%B5%E8%84%91%E7%89%88-Windows.zip"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/downloads/allvault-mobile-offline.html",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"AllVault-Mobile-Offline.html\"; filename*=UTF-8''%E4%B8%87%E7%89%A9%E8%97%8F-%E6%89%8B%E6%9C%BA%E9%9A%8F%E8%BA%AB%E7%89%88.html"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ]
+}

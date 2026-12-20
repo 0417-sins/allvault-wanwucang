@@ -1,0 +1,172 @@
+.sheet-overlay {
+  position:absolute; inset:0; z-index:50;
+  display:flex; align-items:flex-end; justify-content:center;
+  padding-top:max(12px,env(safe-area-inset-top));
+  background:rgb(29 34 24 / 36%); backdrop-filter:blur(4px);
+  outline:none; font-size:14px; line-height:1.55; color:var(--ink); 
+  font-variant-numeric:tabular-nums; text-align:left;
+}
+.sheet-overlay:focus-visible { outline:none }
+.sheet-dialog {
+  --gutter:20px;
+  display:flex; flex-direction:column;
+  position:relative; max-height:100%; width:100%; max-width:548px;
+  background:white; border-radius:26px 26px 0 0; box-shadow:0 16px 70px #171c1121;
+  padding-bottom:env(safe-area-inset-bottom); animation:appear .18s ease-out;
+  overflow-wrap:anywhere; overflow:hidden;
+}
+.sheet-dialog[hidden] { display:none }
+.sheet-dialog-head,.sheet-place,.sheet-photo,.sheet-ticket-value,.sheet-copy,.sheet-intro {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+.sheet-dialog-head { padding:16px var(--gutter) 12px; flex:none }
+.sheet-dialog h2 { font-size:28px; font-weight:700; line-height:1.25 }
+.sheet-dialog h3 { font-size:19px; font-weight:650; line-height:1.45; margin-top:2px }
+.sheet-dialog small { color:#65685f; font-size:13px; display:block }
+.sheet-dialog-body,.sheet-compose { display:flex; flex-direction:column; gap:16px }
+.sheet-dialog-body {
+  padding:4px var(--gutter) 20px; overflow:auto; overscroll-behavior:contain; 
+  scrollbar-width:thin; scrollbar-color:#dbded7 transparent;
+}
+.sheet-dialog-body > * { flex-shrink:0 }
+.sheet-dialog-foot { padding:14px var(--gutter) 18px; flex:none; border-top:1px solid var(--rule); background:white }
+.sheet-close,.sheet-btn,.sheet-link,.sheet-place strong,.sheet-switch button,.sheet-methods button {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+}
+.sheet-close { flex:none; border-radius:50%; background:#f4f5f1; width:40px; height:40px }
+.sheet-actions { display:flex; gap:10px }
+.sheet-actions > * { flex:1; min-width:0 }
+.sheet-btn {
+  min-height:46px; padding:8px 14px; border:1px solid #dadfd4; border-radius:13px;
+  font-weight:600; background:white; font-size:15px; line-height:1.4;
+}
+.sheet-btn:disabled { opacity:.6 }
+.sheet-actions .sheet-remove { flex:none; color:#a7422e; font-size:14px; padding-inline:16px }
+.sheet-wide { width:100% }
+.sheet-primary { background:#527541; color:#fff; border-color:transparent }
+.sheet-danger { background:#a63f2a; color:white; border-color:transparent }
+.sheet-red { color:#b33e24 }
+.sheet-link { color:#476939; min-height:40px; font-weight:600; flex:none; padding-inline:4px }
+.sheet-alert { padding:16px; align-items:center }
+.sheet-alert .sheet-dialog { max-width:420px; border-radius:24px; padding-bottom:0 }
+.sheet-alert .sheet-notice { padding:26px var(--gutter); display:block; overflow:auto }
+.sheet-notice p { color:#686a64; margin:12px 0 24px; max-height:34vh; overflow:auto }
+.sheet-cover { background:#21241f; padding:0 }
+.sheet-shield { width:100%; height:100%; color:white; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px }
+.sheet-shield strong { font-size:28px }
+.sheet-shield span { color:#cdcec9 }
+.sheet-shield span:last-child { color:white; border:1px solid #ffffff60; margin-top:12px; padding:10px 24px; border-radius:999px }
+.sheet-warning { text-align:center; display:grid; gap:8px; justify-items:center }
+.sheet-warning img { width:86px }
+.sheet-warning strong { font-size:23px }
+.sheet-intro { justify-content:flex-start; gap:16px }
+.sheet-intro > :first-child { width:84px; height:84px; border-radius:14px; overflow:hidden }
+.sheet-values { background:var(--paper); border-radius:16px; display:grid; grid-template-columns:repeat(3,1fr); padding:18px 3px; text-align:center }
+.sheet-values > div + div { border-left:1px solid #dee0d8 }
+.sheet-dialog dt { color:#696d63; font-size:13px; flex:none }
+.sheet-values dd { margin-top:3px; font-weight:650; font-size:16px; line-height:1.35; padding-inline:2px }
+.sheet-place { margin-top:-4px }
+.sheet-address span { margin-inline:8px; color:#8b8f82 }
+.sheet-facts > div { display:flex; justify-content:space-between; gap:15px; padding-block:11px; border-top:1px solid var(--rule) }
+.sheet-facts > div:last-child { padding-bottom:0 }
+.sheet-facts dd { text-align:right }
+.sheet-note { padding:12px 14px; font-size:13px; line-height:1.65; color:#565b51; background:var(--paper); border-radius:12px }
+.sheet-warn { color:#943f22; background:#fff4ea }
+.sheet-warn svg { display:inline; vertical-align:text-bottom; margin-right:4px }
+.sheet-note p { margin-top:4px }
+.sheet-ticket { padding:20px; border-radius:18px; background:#f3f6ec }
+.sheet-ticket-value { align-items:flex-end; border-top:1px dashed #cdd3c2; padding-top:16px; margin-top:16px }
+.sheet-ticket-value > :last-child { text-align:right; flex:none }
+.sheet-ticket-value b { font-size:32px; line-height:1.2; letter-spacing:-.03em }
+.sheet-copy p { margin-top:4px; user-select:text }
+.sheet-dialog :is(legend,label) { display:block; font-size:14px; font-weight:500; color:#4b4f46; min-width:0 }
+.sheet-dialog legend { margin-bottom:8px }
+.sheet-dialog :is(input:not([hidden]),select,textarea) {
+  display:block; margin-top:6px; width:100%; min-width:0; max-width:100%; min-height:44px; 
+  padding:8px 11px; color:var(--ink); font-size:16px; font-weight:400; background:white;
+  border:1px solid #d9dcd3; border-radius:12px; transition:border-color .15s, box-shadow .15s; 
+}
+.sheet-dialog input[type=date] { -webkit-appearance:none; text-align:left; min-height:44px }
+.sheet-dialog input::-webkit-date-and-time-value { text-align:left; min-width:0 }
+.sheet-dialog :is(input,textarea)::placeholder { color:#82867d; font-size:14px }
+.sheet-dialog textarea { resize:vertical; max-height:220px }
+.sheet-dialog :is(input,textarea,select):focus { outline:none; box-shadow:0 0 0 3px #e7efda; border-color:#6b8d50 }
+.sheet-dialog summary { cursor:pointer; color:var(--leaf); font-size:14px; padding-block:8px; margin-block:-5px 0 }
+.sheet-dialog details label { margin-top:10px }
+.sheet-row { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+.sheet-room { grid-template-columns:1fr 1.6fr }
+.sheet-date { grid-template-columns:1.4fr 1fr }
+.sheet-switch,.sheet-types,.sheet-methods { display:flex; gap:5px }
+.sheet-switch { background:#f2f3ee; padding:4px; border-radius:14px }
+.sheet-switch button,.sheet-types button,.sheet-methods button { flex:1; padding:0; min-height:40px; color:#66695f; border-radius:11px; font-size:14px }
+.sheet-switch button[aria-pressed=true] { background:white; color:var(--ink); box-shadow:0 1px 5px #22271b17; font-weight:600 }
+.sheet-types button { display:grid; justify-items:center; align-content:center; padding:8px 0; gap:4px; min-height:74px; font-size:13px; border:1px solid transparent }
+.sheet-types img { width:36px; height:36px }
+.sheet-types button[aria-pressed=true],.sheet-methods button[aria-pressed=true] { background:#f3f8ea; color:#456634; border-color:#cadcba; font-weight:650 }
+.sheet-methods button { border:1px solid var(--rule); min-height:42px }
+.sheet-photo { align-items:flex-end; gap:8px }
+.sheet-photo label { flex:1 }
+.sheet-photo .sheet-btn { min-height:44px; height:44px; font-size:14px; padding:4px 12px }
+.sheet-photo .sheet-close { width:32px; height:32px; margin-bottom:6px }
+.sheet-photo img { width:32px; height:32px; border-radius:6px; object-fit:cover }
+.sheet-examples { display:flex; align-items:center; flex-wrap:wrap; gap:7px; color:#696e65; font-size:13px }
+.sheet-compose .sheet-examples { margin-block:-10px -5px }
+.sheet-examples button { padding:7px 9px; color:#526848; font-size:13px }
+.sheet-samples button {
+  width:100%; text-align:left; min-height:64px; padding:10px 6px; display:flex; gap:14px;
+  align-items:center; border-bottom:1px solid var(--rule); font-weight:550;
+}
+.sheet-samples button span { flex:1 }
+.sheet-samples button small { margin-top:2px; font-weight:400 }
+.sheet-samples button svg,.sheet-samples button strong,.sheet-samples [aria-pressed=true] { color:var(--leaf) }
+@media (hover:hover) {
+  .sheet-close:hover,.sheet-btn:not(.sheet-primary,.sheet-danger):hover,.sheet-samples button:hover { background:#f1f4ec }
+  .sheet-primary:hover { background:#435f36 }
+  .sheet-danger:hover { background:#903723 }
+  .sheet-link:hover,.sheet-examples button:hover { text-decoration:underline }
+  .sheet-types button:hover,.sheet-switch button:hover { color:var(--leaf) }
+}
+@container vault (min-width:549px) and (max-width:759px) {
+  .sheet-overlay:not(.sheet-cover) { align-items:center; padding:16px }
+  .sheet-dialog { border-radius:24px }
+}
+@container vault (max-width:359px) {
+  .sheet-dialog { --gutter:14px }
+  .sheet-values dd { font-size:14px }
+  .sheet-row { gap:8px }
+  .sheet-dialog :is(input:not([hidden]),select) { padding-inline:7px }
+  .sheet-intro > :first-child { width:66px; height:66px }
+  .sheet-switch button { font-size:13px }
+  .sheet-types img { width:31px; height:31px }
+  .sheet-ticket { padding:14px }
+  .sheet-ticket-value b { font-size:26px }
+  .sheet-alert { padding-inline:10px }
+}
+@container vault (min-width:760px) {
+  .sheet-overlay:not(.sheet-cover) { align-items:center; padding:22px }
+  .sheet-dialog { --gutter:28px; border-radius:24px; padding-bottom:0 }
+  .sheet-dialog-head { padding-top:22px; padding-bottom:16px }
+  .sheet-dialog-foot { padding-block:16px 22px }
+  .sheet-dialog h2 { font-size:30px }
+  .sheet-dialog :is(input:not([hidden]),textarea,select) { font-size:15px }
+  .sheet-types img { width:42px; height:42px }
+  .sheet-intro > :first-child { width:96px; height:96px }
+}
+@media (max-height:460px) {
+  .sheet-overlay:not(.sheet-cover) { padding-block:4px }
+  .sheet-dialog-head,.sheet-dialog-foot { padding-block:6px }
+  .sheet-dialog h2 { font-size:24px }
+  .sheet-shield img { width:88px; height:88px }
+}
+
+@media (min-height:461px) and (max-height:819px) {
+  .sheet-dialog-head { padding-block:12px 10px }
+  .sheet-dialog-body { padding-bottom:12px; gap:12px }
+  .sheet-dialog-foot { padding-block:12px }
+  .sheet-compose { gap:11px }
+  .sheet-types button { min-height:68px; gap:2px; padding:4px 0 }
+  .sheet-types img { width:34px; height:34px }
+  .sheet-compose .sheet-examples { margin-block:-8px -5px }
+  .sheet-dialog summary { padding-block:6px }
+}
+
