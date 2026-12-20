@@ -23,15 +23,10 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Install dependencies & Build Web Assets
+      - name: Install dependencies & Build slim Android WebView assets
         run: |
           npm ci
-          npm run build
-
-      - name: Add Capacitor Android & Sync Assets
-        run: |
-          npm install @capacitor/core @capacitor/cli @capacitor/android --no-save
-          npx cap add android
+          npm run build:android-web
           npx cap sync android
 
       - name: Assemble Android Debug APK (zero-config installable)

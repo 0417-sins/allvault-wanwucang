@@ -4,6 +4,23 @@
   "outputDirectory": "dist",
   "headers": [
     {
+      "source": "/downloads/allvault-android.apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"AllVault-Android-v1.0.0.apk\"; filename*=UTF-8''%E4%B8%87%E7%89%A9%E8%97%8F-%E5%AE%89%E5%8D%93%E7%89%88-v1.0.0.apk"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
       "source": "/downloads/allvault-desktop-windows.zip",
       "headers": [
         {

@@ -14,8 +14,12 @@ declare global {
 
 export const DESKTOP_DOWNLOAD_URL = '/downloads/allvault-desktop-windows.zip';
 export const DESKTOP_DOWNLOAD_NAME = '万物藏-电脑版-Windows.zip';
-export const MOBILE_DOWNLOAD_URL = '/downloads/allvault-mobile-offline.html';
-export const MOBILE_DOWNLOAD_NAME = '万物藏-手机随身版.html';
+export const ANDROID_APK_URL = '/downloads/allvault-android.apk';
+export const ANDROID_APK_NAME = '万物藏-安卓版-v1.0.0.apk';
+export const MOBILE_DOWNLOAD_URL = ANDROID_APK_URL;
+export const MOBILE_DOWNLOAD_NAME = ANDROID_APK_NAME;
+export const MOBILE_OFFLINE_URL = '/downloads/allvault-mobile-offline.html';
+export const MOBILE_OFFLINE_NAME = '万物藏-手机随身版.html';
 
 function resolveViewMode(): AppViewMode {
   if (typeof window === 'undefined') return 'home';
@@ -47,6 +51,7 @@ function resolveViewMode(): AppViewMode {
 export function App() {
   const [view, setView] = useState<AppViewMode>(resolveViewMode);
   const isLocalFile = typeof window !== 'undefined' && window.location.protocol === 'file:';
+  const isCapacitorNative = typeof window !== 'undefined' && 'Capacitor' in window;
 
   useEffect(() => {
     const sync = () => setView(resolveViewMode());
@@ -81,6 +86,14 @@ export function App() {
   }
 
   if (view === 'mobile') {
+    if (isCapacitorNative) {
+      return (
+        <VaultProvider>
+          <MobileAppShell deviceMode="mobile" />
+        </VaultProvider>
+      );
+    }
+
     return (
       <VaultProvider>
         <div className="av-mobile-page">
@@ -116,12 +129,12 @@ export function App() {
                 </button>
                 {!isLocalFile && (
                   <a
-                    href={MOBILE_DOWNLOAD_URL}
-                    download={MOBILE_DOWNLOAD_NAME}
+                    href={ANDROID_APK_URL}
+                    download={ANDROID_APK_NAME}
                     className="av-mobile-dlbtn"
                   >
                     <Download size={15} />
-                    <span>下载手机版</span>
+                    <span>下载安卓 APK</span>
                   </a>
                 )}
               </div>

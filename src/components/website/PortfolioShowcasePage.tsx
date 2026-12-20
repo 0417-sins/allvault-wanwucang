@@ -1,9 +1,11 @@
 import { ArrowUpRight, Check, Download, Monitor, Smartphone } from 'lucide-react';
 import {
+  ANDROID_APK_NAME,
+  ANDROID_APK_URL,
   DESKTOP_DOWNLOAD_NAME,
   DESKTOP_DOWNLOAD_URL,
-  MOBILE_DOWNLOAD_NAME,
-  MOBILE_DOWNLOAD_URL,
+  MOBILE_OFFLINE_NAME,
+  MOBILE_OFFLINE_URL,
 } from '../../App';
 import './showcase.css';
 
@@ -179,7 +181,7 @@ export function PortfolioShowcasePage({
               </a>
             </div>
             <p className="story-dl-note">
-              下载为 Windows 离线包（.zip），解压后双击「打开万物藏-电脑版.bat」即可免安装运行
+              下载为 Windows 离线包（.zip），解压后双击「万物藏-电脑版.vbs」即可无黑框独立窗口运行
             </p>
           </article>
 
@@ -209,7 +211,7 @@ export function PortfolioShowcasePage({
             <ul className="story-check-list">
               <li><Check size={15} /><span>底部 4+1 手绘导航栏，单手快速记账与寻物</span></li>
               <li><Check size={15} /><span>食药过期防呆拦截、票券核销与切后台隐私遮罩</span></li>
-              <li><Check size={15} /><span>支持离线随身版直接下载，或浏览器「添加到主屏幕」全屏使用</span></li>
+              <li><Check size={15} /><span>提供原生签名 Android APK 直接安装，同时支持离线单页与主屏 PWA</span></li>
             </ul>
 
             <div className="story-platform-btns">
@@ -222,16 +224,19 @@ export function PortfolioShowcasePage({
                 <span>进入手机版体验</span>
               </button>
               <a
-                href={MOBILE_DOWNLOAD_URL}
-                download={MOBILE_DOWNLOAD_NAME}
+                href={ANDROID_APK_URL}
+                download={ANDROID_APK_NAME}
                 className="story-btn story-btn-leaf"
               >
                 <Download size={16} />
-                <span>下载手机版</span>
+                <span>下载安卓版 (.apk)</span>
               </a>
             </div>
             <p className="story-dl-note">
-              下载为手机离线随身版（.html，断网可用）；安卓真机原生 .apk 配置说明见页面下方
+              支持 Android 6.0+ 直接安装；iPhone 或无需安装可下载{' '}
+              <a href={MOBILE_OFFLINE_URL} download={MOBILE_OFFLINE_NAME} className="story-dl-inline">
+                手机离线随身版 (.html)
+              </a>
             </p>
           </article>
         </div>
@@ -287,13 +292,13 @@ export function PortfolioShowcasePage({
         <details open>
           <summary>电脑版下载后怎么使用？</summary>
           <p>
-            点击「下载电脑版」获得离线压缩包，解压后直接双击「打开万物藏-电脑版.bat」，系统会自动调用本机 Edge 或 Chrome 以无地址栏的独立桌面窗口打开，全程无需联网、无需安装环境；也可以直接双击包内的「万物藏-电脑版.html」。
+            点击「下载电脑版」获得离线压缩包，解压后双击「万物藏-电脑版.vbs」（无黑框静默启动）或「打开万物藏-电脑版.bat」，系统会自动调用本机 Edge 或 Chrome 以无地址栏的独立桌面窗口打开，全程无需联网、无需安装环境；也可以直接双击包内的「万物藏-电脑版.html」。
           </p>
         </details>
         <details>
-          <summary>手机上怎么安装使用？支持安卓 APK 吗？</summary>
+          <summary>安卓与 iPhone 手机上怎么安装使用？</summary>
           <p>
-            两种方式：1）最便捷的方式是在手机浏览器访问本网站，选择浏览器菜单的「添加到主屏幕（安装应用）」，即可生成独立图标全屏离线运行，或点击「下载手机版」保存离线随身文件；2）工程已内置 Capacitor 安卓打包配置与 GitHub Actions 流水线（.github/workflows/build-android-apk.yml），推送到 GitHub 开启 Actions 后可免本地配置自动编译可安装的 Android APK。
+            安卓手机直接点击「下载安卓版 (.apk)」即可安装已签名的原生应用（内置完整离线资源与自定义桌面图标，安装时若系统提示「允许安装未知来源应用」点允许即可）；iPhone 用户可点击「手机离线随身版 (.html)」，或在 Safari 浏览器打开本网站并点击底部「分享 → 添加到主屏幕」全屏运行。
           </p>
         </details>
         <details>

@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-android/
 tsconfig.tsbuildinfo
 .vercel/
 portable/
@@ -7,3 +8,12 @@ portable/
 万物藏_完整方案与全套开发指令包.md
 .DS_Store
 Thumbs.db
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/public/
+assets/
+*.jks
+*.keystore
+keystore.properties
