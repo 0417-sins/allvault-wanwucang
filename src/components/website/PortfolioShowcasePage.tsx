@@ -1,4 +1,5 @@
-import { ArrowUpRight, Check, Download, Monitor, Smartphone } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ArrowUpRight, Check, Download, Monitor, Play, RotateCcw, Smartphone } from 'lucide-react';
 import {
   ANDROID_APK_NAME,
   ANDROID_APK_URL,
@@ -64,10 +65,52 @@ const HIGHLIGHTS = [
   },
 ];
 
+const FILM_CHAPTERS = [
+  { time: 0, label: '00:00', title: '日常痛点与品牌亮相' },
+  { time: 8.8, label: '00:09', title: '三级空间与防重' },
+  { time: 14.0, label: '00:14', title: '效期拦截与数字藏馆' },
+  { time: 20.9, label: '00:21', title: '电脑 + 手机双端离线' },
+] as const;
+
 export function PortfolioShowcasePage({
   onOpenDesktop,
   onOpenMobile,
 }: PortfolioShowcasePageProps) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const filmSectionRef = useRef<HTMLElement | null>(null);
+  const [filmStarted, setFilmStarted] = useState(false);
+  const [filmEnded, setFilmEnded] = useState(false);
+  const [activeChapter, setActiveChapter] = useState(0);
+
+  function startFilm(atSeconds?: number) {
+    const v = videoRef.current;
+    if (!v) return;
+    if (typeof atSeconds === 'number') {
+      v.currentTime = atSeconds;
+    } else if (filmEnded) {
+      v.currentTime = 0;
+    }
+    setFilmStarted(true);
+    setFilmEnded(false);
+    v.play().catch(() => {
+      // Fallback: if browser blocks play, native controls remain visible
+    });
+  }
+
+  function jumpToFilmAndPlay() {
+    filmSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    window.setTimeout(() => startFilm(0), 260);
+  }
+
+  function handleFilmTimeUpdate() {
+    const t = videoRef.current?.currentTime ?? 0;
+    let idx = 0;
+    for (let i = 0; i < FILM_CHAPTERS.length; i++) {
+      if (t >= FILM_CHAPTERS[i].time - 0.15) idx = i;
+    }
+    setActiveChapter(idx);
+  }
+
   return (
     <div className="story">
       {/* 极简顶栏 */}
@@ -78,6 +121,7 @@ export function PortfolioShowcasePage({
         </a>
 
         <nav className="story-nav" aria-label="页面导航">
+          <a href="#film">宣传片</a>
           <a href="#platforms">双端体验与下载</a>
           <a href="#features">核心功能</a>
           <a href="#gallery">原创手绘</a>
@@ -116,14 +160,70 @@ export function PortfolioShowcasePage({
               <span>选择电脑版或手机版体验</span>
               <ArrowUpRight size={17} />
             </a>
-            <a href="#features" className="story-btn story-btn-ghost">
-              <span>浏览功能介绍</span>
-            </a>
+            <button type="button" className="story-btn story-btn-ghost" onClick={jumpToFilmAndPlay}>
+              <Play size={16} />
+              <span>观看 30 秒宣传片</span>
+            </button>
           </div>
         </div>
 
         <div className="story-hero-art">
           <img src="/icons/scenes/home.svg" alt="小藏在收拾书架，小猫在旁边打盹" />
+        </div>
+      </section>
+
+      {/* 30 秒官方产品宣传片影院展区 */}
+      <section id="film" ref={filmSectionRef} className="story-film">
+        <div className="story-section-head">
+          <h2 className="hand">30 秒，看懂「万物藏」</h2>
+          <p>从日常实物定位、食药保质期拦截，到数字卡券收藏与双端离线运行，一段宣传片快速了解核心体验。</p>
+        </div>
+
+        <div className="story-film-frame">
+          <video
+            ref={videoRef}
+            className="story-film-video"
+            src="/video/allvault-promo.mp4"
+            poster="/video/allvault-promo-poster.jpg"
+            playsInline
+            preload="metadata"
+            controls={filmStarted}
+            onPlay={() => {
+              setFilmStarted(true);
+              setFilmEnded(false);
+            }}
+            onTimeUpdate={handleFilmTimeUpdate}
+            onEnded={() => setFilmEnded(true)}
+          />
+
+          {(!filmStarted || filmEnded) && (
+            <button
+              type="button"
+              className="story-film-overlay"
+              onClick={() => startFilm(filmEnded ? 0 : undefined)}
+              aria-label={filmEnded ? '重新播放 30 秒产品宣传片' : '播放 30 秒产品宣传片'}
+            >
+              <span className="story-film-badge">1080P · 00:30 · 含配音与原创配乐</span>
+              <span className="story-film-play">
+                {filmEnded ? <RotateCcw size={22} /> : <Play size={22} fill="currentColor" />}
+                <span>{filmEnded ? '重新观看宣传片' : '播放 30 秒宣传片'}</span>
+              </span>
+            </button>
+          )}
+        </div>
+
+        <div className="story-film-chapters" role="group" aria-label="宣传片章节快速跳转">
+          {FILM_CHAPTERS.map((ch, idx) => (
+            <button
+              key={ch.label}
+              type="button"
+              className={`story-film-ch${filmStarted && activeChapter === idx ? ' is-active' : ''}`}
+              onClick={() => startFilm(ch.time)}
+            >
+              <time>{ch.label}</time>
+              <span>{ch.title}</span>
+            </button>
+          ))}
         </div>
       </section>
 

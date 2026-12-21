@@ -8,8 +8,8 @@ await build({
   },
 })
 
-// Strip website-only downloads, static preview screenshots, and web SW from native APK bundle
-for (const rel of ['dist-android/downloads', 'dist-android/previews', 'dist-android/sw.js']) {
+// Strip website-only downloads, static preview screenshots, promo video, and web SW from native APK bundle
+for (const rel of ['dist-android/downloads', 'dist-android/previews', 'dist-android/video', 'dist-android/sw.js']) {
   if (existsSync(rel)) {
     rmSync(rel, { recursive: true, force: true })
   }
