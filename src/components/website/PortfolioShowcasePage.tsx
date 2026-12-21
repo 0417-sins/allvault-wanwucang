@@ -183,8 +183,8 @@ export function PortfolioShowcasePage({
           <video
             ref={videoRef}
             className="story-film-video"
-            src="/video/allvault-promo.mp4"
-            poster="/video/allvault-promo-poster.jpg"
+            src="/video/allvault-promo.mp4?v=2"
+            poster="/video/allvault-promo-poster.jpg?v=2"
             playsInline
             preload="metadata"
             controls={filmStarted}
