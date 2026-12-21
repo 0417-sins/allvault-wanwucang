@@ -176,7 +176,7 @@ export function PortfolioShowcasePage({
       <section id="film" ref={filmSectionRef} className="story-film">
         <div className="story-section-head">
           <h2 className="hand">30 秒，看懂「万物藏」</h2>
-          <p>从日常实物定位、食药保质期拦截，到数字卡券收藏与双端离线运行，一段宣传片快速了解核心体验。</p>
+          <p>从实物空间定位、食药效期拦截到数字卡券与双端离线，一段宣传片看懂全部亮点。</p>
         </div>
 
         <div className="story-film-frame">

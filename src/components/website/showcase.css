@@ -35,8 +35,8 @@
 .story-film {padding:54px 0 60px;border-top:1px solid var(--rule)}
 .story-film-frame {position:relative;aspect-ratio:16 / 9;width:100%;border-radius:26px;overflow:hidden;border:1.5px solid #dfe3d8;background:#f4f6f0;box-shadow:0 24px 64px #24261c14}
 .story-film-video {width:100%;height:100%;display:block;object-fit:cover;background:#f8f9f5}
-.story-film-overlay {position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(180deg,rgba(248,249,245,.08) 0%,rgba(36,37,33,.22) 100%);cursor:pointer;transition:background .2s}
-.story-film-overlay:hover {background:linear-gradient(180deg,rgba(248,249,245,.04) 0%,rgba(36,37,33,.32) 100%)}
+.story-film-overlay {position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:34px;background:linear-gradient(180deg,rgba(248,249,245,0) 58%,rgba(36,37,33,.14) 100%);cursor:pointer;transition:background .2s}
+.story-film-overlay:hover {background:linear-gradient(180deg,rgba(248,249,245,0) 52%,rgba(36,37,33,.22) 100%)}
 .story-film-badge {position:absolute;top:18px;right:18px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid #e1e5dc;color:#3d4138;font-size:12.5px;font-weight:600;letter-spacing:.03em;box-shadow:0 6px 18px #24261c12}
 .story-film-play {display:inline-flex;align-items:center;gap:11px;padding:15px 28px;border-radius:999px;background:#242521;color:white;font-size:16px;font-weight:600;box-shadow:0 18px 44px rgba(36,37,33,.32);transition:transform .18s,background-color .18s}
 .story-film-overlay:hover .story-film-play {transform:scale(1.04);background:#527541}
